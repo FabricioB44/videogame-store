@@ -216,6 +216,7 @@ main > .content-form .cart-item
 
 /* Modified css */
 
+/* Dark theme stuff */
 :root {
     --background: #101215;
     --surface: #191c21;
@@ -223,10 +224,10 @@ main > .content-form .cart-item
     --border: #30343b;
 
     --accent: #00df70;
-    --accent-hover: #00b85c;
 
     --text: #f1f1f1;
     --text-muted: #a1a1aa;
+    --text-label: #b8bec8;
 
     --bs-body-bg: var(--background);
     --bs-body-color: var(--text);
@@ -240,10 +241,7 @@ body {
     margin: 0;
 }
 
-* {
-    box-sizing: border-box;
-}
-
+/* Header stuff */
 header {
     height: 80px;
     padding: 12px 32px;
@@ -257,15 +255,17 @@ header img {
     width: auto;
 }
 
-header div {
+header div,
+header #links {
     align-items: center;
 }
 
 header #links {
-    align-items: center;
     gap: 24px;
 }
 
+
+/* Layout stuff */
 main {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr);
@@ -282,26 +282,26 @@ main {
 
 main > .content {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fill, minmax(240px, 1fr)
-    );
-
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 20px;
+
     width: 100%;
     height: auto;
     overflow: visible;
     align-content: start;
 }
 
+
+/* Sidebar stuff */
 main > .filter-box {
     width: 100%;
+    height: fit-content;
     padding: 20px;
 
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
 
-    height: fit-content;
     position: sticky;
     top: 24px;
 }
@@ -328,6 +328,31 @@ main > .filter-box {
     box-shadow: 0 0 0 3px #00df7020;
 }
 
+.form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23b8bec8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+
+/* Floating Labels */
+.form-floating > label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+    color: var(--text-label) !important;
+    opacity: 1 !important;
+}
+
+.form-floating > label::after {
+    background-color: transparent !important;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-select:focus ~ label {
+    color: var(--accent) !important;
+    opacity: 1 !important;
+}
+
+
+/* Sliders */
 .form-range::-webkit-slider-thumb {
     background-color: var(--accent);
 }
@@ -336,10 +361,8 @@ main > .filter-box {
     background-color: var(--accent);
 }
 
-.form-floating > label {
-    color: var(--text-muted);
-}
 
+/* Product cards */
 .product {
     display: flex;
     flex-direction: column;
@@ -381,6 +404,7 @@ main > .filter-box {
     flex-direction: column;
     gap: 12px;
     padding: 0;
+    margin-top: 12px;
 }
 
 .product .photo > img {
